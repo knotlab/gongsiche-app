@@ -1,0 +1,32 @@
+{
+ "format": "gsc-digit-ctc-1",
+ "arch": "c20",
+ "input": {"h":48,"w":128,"channels":1},
+ "preprocess": {"gray":[0.299,0.587,0.114],"resize":"area_mean","p_lo":0.02,"p_hi":0.7,"min_range":40},
+ "classes": ["","0","1","2","3","4","5","6","7","8","9"],
+ "blank": 0,
+ "T": 32,
+ "layers": [
+  {"type":"conv","kh":3,"kw":3,"cin":1,"cout":12,"pad_h":1,"pad_w":1,"stride":1,"relu":true,"w_offset":0,"b_offset":108,"in":[1,48,128],"out":[12,48,128]},
+  {"type":"maxpool","kh":2,"kw":2,"in":[12,48,128],"out":[12,24,64]},
+  {"type":"conv","kh":3,"kw":3,"cin":12,"cout":24,"pad_h":1,"pad_w":1,"stride":1,"relu":true,"w_offset":120,"b_offset":2712,"in":[12,24,64],"out":[24,24,64]},
+  {"type":"maxpool","kh":2,"kw":2,"in":[24,24,64],"out":[24,12,32]},
+  {"type":"conv","kh":3,"kw":3,"cin":24,"cout":48,"pad_h":1,"pad_w":1,"stride":1,"relu":true,"w_offset":2736,"b_offset":13104,"in":[24,12,32],"out":[48,12,32]},
+  {"type":"maxpool","kh":2,"kw":1,"in":[48,12,32],"out":[48,6,32]},
+  {"type":"conv","kh":3,"kw":3,"cin":48,"cout":56,"pad_h":1,"pad_w":1,"stride":1,"relu":true,"w_offset":13152,"b_offset":37344,"in":[48,6,32],"out":[56,6,32]},
+  {"type":"maxpool","kh":2,"kw":1,"in":[56,6,32],"out":[56,3,32]},
+  {"type":"conv","kh":3,"kw":3,"cin":56,"cout":80,"pad_h":1,"pad_w":1,"stride":1,"relu":true,"w_offset":37400,"b_offset":77720,"in":[56,3,32],"out":[80,3,32]},
+  {"type":"maxpool","kh":3,"kw":1,"in":[80,3,32],"out":[80,1,32]},
+  {"type":"conv","kh":1,"kw":3,"cin":80,"cout":112,"pad_h":0,"pad_w":1,"stride":1,"relu":true,"w_offset":77800,"b_offset":104680,"in":[80,1,32],"out":[112,1,32]},
+  {"type":"conv","kh":1,"kw":3,"cin":112,"cout":112,"pad_h":0,"pad_w":1,"stride":1,"relu":true,"w_offset":104792,"b_offset":142424,"in":[112,1,32],"out":[112,1,32]},
+  {"type":"conv","kh":1,"kw":1,"cin":112,"cout":11,"pad_h":0,"pad_w":0,"stride":1,"relu":false,"w_offset":142536,"b_offset":143768,"in":[112,1,32],"out":[11,1,32]}
+ ],
+ "recommend": {"src":{"w":256,"h":96},"min_conf":0.96,"votes":3,"four_digits_only":{"min_conf":0.9}},
+ "dtype": "float32",
+ "endian": "little",
+ "count": 143779,
+ "bytes": 575116,
+ "sha256": "e5b3851b1bb3c96520c92c5bdedea62f41a7e016b19f4e5781234bb0ed2e48d3",
+ "params": 143779,
+ "mults": 19245568
+}
